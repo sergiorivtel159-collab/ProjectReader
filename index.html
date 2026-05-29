@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Taller de Novela Grafica</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <input class="top-title-input" id="chapterTitle" type="text" autocomplete="off" aria-label="Titulo del capitulo" />
+        <h1 class="top-title" id="screenTitle">CAPITULOS</h1>
+        <button class="plus-button" id="primaryAddButton" type="button" aria-label="Crear">
+          <span aria-hidden="true">+</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="view active" id="writeView" data-view="write" aria-labelledby="writeTitle">
+          <h2 class="sr-only" id="writeTitle">Redaccion</h2>
+          <div class="chapter-strip" id="chapterStrip" aria-label="Capitulos"></div>
+          <textarea class="writer" id="chapterBody" spellcheck="true" aria-label="Texto del capitulo"></textarea>
+        </section>
+
+        <section class="view" id="charactersView" data-view="characters" aria-labelledby="charactersTitle">
+          <h2 class="sr-only" id="charactersTitle">Personajes</h2>
+          <div class="character-list" id="characterList"></div>
+        </section>
+
+        <section class="view" id="storyView" data-view="story" aria-labelledby="storyTitle">
+          <h2 class="sr-only" id="storyTitle">Historia</h2>
+
+          <label class="field-label" for="premise">PREMISA</label>
+          <textarea class="compact-writer" id="premise"></textarea>
+
+          <label class="field-label" for="world">MUNDO</label>
+          <textarea class="compact-writer" id="world"></textarea>
+
+          <label class="field-label" for="plot">ESTRUCTURA</label>
+          <textarea class="compact-writer tall" id="plot"></textarea>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegacion principal">
+        <button class="nav-button active" type="button" data-target="write" aria-label="Redaccion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 9h10M7 13h10M7 17h10" /></svg>
+          <span>CAPITULOS</span>
+        </button>
+        <button class="nav-button" type="button" data-target="characters" aria-label="Personajes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5 7 7-7 7-7-7zM12 9l3 3-3 3-3-3z" /></svg>
+          <span>PERSONAJES</span>
+        </button>
+        <button class="nav-button" type="button" data-target="story" aria-label="Historia">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M7 6v14h10V6M9 10h6M9 14h6" /></svg>
+          <span>HISTORIA</span>
+        </button>
+      </nav>
+    </div>
+
+    <dialog class="character-dialog" id="characterDialog">
+      <form method="dialog" class="dialog-card">
+        <header class="dialog-head">
+          <input class="name-input" id="characterName" type="text" autocomplete="off" placeholder="Nombre" />
+          <button class="icon-button" value="close" type="submit" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </header>
+
+        <div class="portrait-box">
+          <img id="portraitPreview" alt="" />
+          <label class="image-pick">
+            <input id="portraitInput" type="file" accept="image/*" />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 13l3-3 4 5 2-2 3 4M8 9h.01" /></svg>
+          </label>
+        </div>
+
+        <label class="field-label" for="characterLore">LORE</label>
+        <textarea class="compact-writer" id="characterLore"></textarea>
+
+        <label class="field-label" for="characterPersonality">PERSONALIDAD</label>
+        <textarea class="compact-writer" id="characterPersonality"></textarea>
+
+        <label class="field-label" for="characterIdeas">IDEAS</label>
+        <textarea class="compact-writer" id="characterIdeas"></textarea>
+
+        <div class="log-grid">
+          <div>
+            <label class="field-label" for="characterActions">ACCIONES</label>
+            <textarea class="mini-writer" id="characterActions"></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="characterDialogues">DIALOGOS</label>
+            <textarea class="mini-writer" id="characterDialogues"></textarea>
+          </div>
+        </div>
+
+        <section class="gallery-section">
+          <div class="section-head tight">
+            <h3>GALERIA</h3>
+            <label class="icon-button gallery-add" aria-label="Anadir imagen">
+              <input id="galleryInput" type="file" accept="image/*" multiple />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </label>
+          </div>
+          <div class="gallery" id="galleryGrid"></div>
+        </section>
+
+        <footer class="dialog-actions">
+          <button class="danger-button" id="deleteCharacterButton" type="button">Eliminar</button>
+          <button class="text-button solid" id="saveCharacterButton" value="close" type="submit">Guardar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
